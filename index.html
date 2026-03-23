@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qexe Stars</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    color: white;
+    background: #000;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Фон */
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+
+    background:
+    url("https://static.tildacdn.com/tild6164-6638-4665-b731-366432616365/clipboard-image-1762.png")
+    center / cover no-repeat;
+
+    z-index: -2;
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+}
+
+/* Шапка */
+
+header {
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+    backdrop-filter: blur(12px);
+    background: rgba(10, 0, 25, 0.45);
+
+    border-bottom:
+    1px solid rgba(160, 0, 255, 0.3);
+}
+
+/* Кнопки */
+
+.btn {
+
+    padding: 16px 26px;
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(180, 0, 255, 0.5);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    color: white;
+
+    background:
+    linear-gradient(
+    135deg,
+    #1a0033,
+    #3d007a
+    );
+
+    box-shadow:
+    0 0 12px rgba(170, 0, 255, 0.6);
+
+    transition: 0.3s;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-3px) scale(1.05);
+
+    box-shadow:
+    0 0 22px rgba(200, 0, 255, 1);
+
+}
+
+/* Центр */
+
+.hero {
+
+    flex: 1;
+
+    min-height:
+    calc(100vh - 80px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+}
+
+.hero h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 14px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+    0 0 18px rgba(200, 0, 255, 0.9);
+
+}
+
+.hero p {
+
+    font-size: 18px;
+
+    max-width: 620px;
+
+    opacity: 0.85;
+
+}
+
+/* Popup */
+
+.popup {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+    translate(-50%, -50%)
+    scale(0.8);
+
+    background:
+    rgba(15, 0, 30, 0.95);
+
+    padding: 28px;
+
+    border-radius: 18px;
+
+    text-align: center;
+
+    border:
+    1px solid rgba(180, 0, 255, 0.5);
+
+    box-shadow:
+    0 0 28px rgba(200, 0, 255, 0.8);
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: 0.3s;
+
+    max-width: 400px;
+
+    width: 90%;
+
+    z-index: 1000;
+
+}
+
+.popup.active {
+
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform:
+    translate(-50%, -50%)
+    scale(1);
+
+}
+
+.popup button {
+
+    margin-top: 15px;
+
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    background: #6a00ff;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+/* Гарантия */
+
+.guarantee-page {
+
+    position: fixed;
+
+    width: 100%;
+    height: 100%;
+
+    top: 0;
+    left: 0;
+
+    background: #050008;
+
+    padding: 30px;
+
+    line-height: 1.6;
+
+    overflow-y: auto;
+
+    display: none;
+
+    z-index: 999;
+
+}
+
+.guarantee-page.active {
+
+    display: block;
+
+}
+
+.close-guarantee {
+
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    border: none;
+
+    background: #6a00ff;
+
+    color: white;
+
+    cursor: pointer;
+
+}
+
+.guarantee-page h1 {
+
+    text-align: center;
+
+    margin-bottom: 20px;
+
+}
+
+/* Футер */
+
+.footer {
+
+    width: 100%;
+
+    padding: 18px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    letter-spacing: 0.5px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    background: rgba(10, 0, 25, 0.6);
+
+    backdrop-filter: blur(8px);
+
+    border-top:
+    1px solid rgba(160, 0, 255, 0.3);
+
+}
+
+/* Адаптив */
+
+@media (max-width: 768px) {
+
+    .btn {
+
+        width: 90%;
+
+        justify-content: center;
+
+    }
+
+    .hero h1 {
+
+        font-size: 32px;
+
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+<div class="overlay"></div>
+
+<header>
+
+<button class="btn" onclick="goToStars()">
+Получить звёзды
+</button>
+
+<button class="btn" onclick="openPopup()">
+Поддержать владельца
+</button>
+
+<button class="btn" onclick="openGuarantee()">
+ГАРАНТИЯ
+</button>
+
+</header>
+
+<div class="hero">
+
+<h1>
+Telegram Stars
+</h1>
+
+<p>
+Получайте подарки, звёзды и бонусы в Telegram быстро, честно и безопасно.
+Нажмите кнопку выше и начните участие.
+</p>
+
+</div>
+
+<div class="popup" id="popup">
+
+<h3>
+В разработке
+</h3>
+
+<p>
+Эта вкладка находится в разработке
+</p>
+
+<button onclick="closePopup()">
+Закрыть
+</button>
+
+</div>
+
+<div class="guarantee-page" id="guaranteePage">
+
+<button
+class="close-guarantee"
+onclick="closeGuarantee()">
+Закрыть
+</button>
+
+<h1>
+ГАРАНТИЯ ОТ Qexe-STARS
+</h1>
+
+<p>
+
+Мы дарим подарки в Telegram без скрытых условий.
+
+Полная честность — все подарки раздаются без исключений.
+
+Время получения — подарок может прийти в течение до 5 часов.
+
+100% гарантия — каждый участник получает награду.
+
+Прозрачность — все действия открыты.
+
+</p>
+
+</div>
+
+<footer class="footer">
+2026 &reg; Все права защищены Qexe_Stars
+</footer>
+
+<script>
+
+function goToStars() {
+window.location.href =
+"https://t.me/qexe_star";
+}
+
+function openPopup() {
+document
+.getElementById("popup")
+.classList
+.add("active");
+}
+
+function closePopup() {
+document
+.getElementById("popup")
+.classList
+.remove("active");
+}
+
+function openGuarantee() {
+document
+.getElementById("guaranteePage")
+.classList
+.add("active");
+}
+
+function closeGuarantee() {
+document
+.getElementById("guaranteePage")
+.classList
+.remove("active");
+}
+
+</script>
+
+</body>
+</html>
